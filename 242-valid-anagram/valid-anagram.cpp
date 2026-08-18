@@ -8,11 +8,11 @@ public:
         int count[26] = {0};
 
         for (int i = 0; i < s.length(); i++) {
-            count[s[i] - 'a']++;
+            count[s[i] - 'a']++; // add 1 to that index specifically 
         }
-
+// adds 1 to whatever value was already sitting at that index -> that way we also account for duplicate letters in 1 name 
         for (int i = 0; i < t.length(); i++) {
-            count[t[i] - 'a']--;
+            count[t[i] - 'a']--; // sub 1 from that index specifically 
         }
 
         for (int i = 0; i < 26; i++) {
