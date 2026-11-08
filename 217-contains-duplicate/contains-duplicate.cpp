@@ -7,9 +7,8 @@ public:
         }
         if (unique_set.size() == nums.size()){
             return false;
-        } else {
-            return true;
         }
-       
+        return true;        
+        
     }
 };
