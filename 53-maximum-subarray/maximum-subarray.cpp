@@ -1,4 +1,4 @@
-// KADANE'S ALGORITH: O(n)
+// KADANE'S ALGORITHM: O(n)
 #include <vector>
 #include <algorithm>
 using namespace std;
