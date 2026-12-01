@@ -1,25 +1,21 @@
 /*
 Time: O(n)
-Space: O(n)
-Algorithm
-- Create an empty map from value to count.
-- For each value in nums, add 1 to its count.
-- Go through the map and return the value whose count is 1.
+Space: O(1)
+XOR Manipulation Method:
+x ^ x = 0, x ^ 0 = x, and the order of the operations does not matter
+Algorithm:
+- Set result to 0.
+- For each value in nums, set result to result ^ value.
+- Return result
 */
 
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        unordered_map<int, int> map;
+        int result = 0;
         for(int num : nums){
-            map[num] += 1;
+            result ^= num;
         }
-        for(auto pair : map){
-            if(pair.second == 1){
-                return pair.first;
-            }
-        }
-
-        return 0;
+        return result;
     }
 };
