@@ -11,14 +11,15 @@ Algorithm
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        vector<int> answer(nums.size(), 1); //  creates a dynamic array (vector) named answer that holds n integers, with every element initially set to 1
+        int n = nums.size();
+        vector<int> answer(n, 1); //  creates a dynamic array (vector) named answer that holds n integers, with every element initially set to 1
     
         // Pass 1: answer[i] = product of everything left of i
-        for(int i = 1 ; i < nums.size(); i++){
+        for(int i = 1 ; i < n; i++){
             answer[i] = answer[i - 1] * nums[i-1];
         }
         int right  = 1;
-        for(int i = nums.size() - 1; i >= 0; i--){
+        for(int i = n - 1; i >= 0; i--){
             answer[i] *= right;
             right *= nums[i];
         }
