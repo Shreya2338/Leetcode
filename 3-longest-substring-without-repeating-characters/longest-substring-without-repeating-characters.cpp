@@ -4,7 +4,7 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        unordered_map<int, int> lastseen;
+        unordered_map<char, int> lastseen;
         int maxlen = 0; 
         int left = 0;
 
