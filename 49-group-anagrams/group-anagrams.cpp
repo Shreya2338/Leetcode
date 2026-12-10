@@ -1,6 +1,6 @@
-// More optimized than sorting 
-// Time: O(nk), no sorting needed
-// Space: O(nk) , storing the grouped string in the map w their keys
+// Time: O(n klogk), n = num of string , k = max len of a string
+// Space: O(nk) , storing the grouped string in the map
+
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
@@ -8,17 +8,10 @@ public:
         vector<vector<string>> answer;
 
         for(int i = 0 ; i < strs.size(); i++){
-            vector<int> freq(26, 0);
-            for(char ch : strs[i]){
-                freq[ch - 'a']++;
-            }
-            string key = "";
-            for(int num : freq){
-                key += to_string(num) + "#";
-            }
-            map[key].push_back(strs[i]);
+            string sortedword = strs[i]; // create a copy of it
+            sort(sortedword.begin(), sortedword.end());
+            map[sortedword].push_back(strs[i]);
         }
-
         for(auto pair : map){
             answer.push_back(pair.second);
         }
