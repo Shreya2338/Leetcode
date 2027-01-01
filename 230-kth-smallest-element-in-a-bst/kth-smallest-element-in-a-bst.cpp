@@ -28,6 +28,6 @@ public:
                 return right_ans;
             }
         }
-        return -1; // if nothing is found in left, root, right
+        return -1; 
     }
 };
